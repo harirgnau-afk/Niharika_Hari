@@ -1767,4 +1767,82 @@ button:focus-visible, a:focus-visible { outline:3px solid rgba(206,98,129,.55); 
 })();
 
 </script>
+
+<style>
+  /* Floating birthday-song player */
+  #birthdayMusicLauncher {
+    position: fixed; right: 18px; bottom: 18px; z-index: 10000;
+    border: 1px solid rgba(212,175,55,.65); border-radius: 999px;
+    padding: 12px 17px; color: #fff; cursor: pointer;
+    background: linear-gradient(135deg,#b76e79,#8c4a54);
+    box-shadow: 0 8px 28px rgba(140,74,84,.3);
+    font: 600 13px 'Plus Jakarta Sans',sans-serif;
+  }
+  #birthdayMusicLauncher:hover { transform: translateY(-2px); }
+  #birthdayMusicPanel {
+    display: none; position: fixed; right: 16px; bottom: 16px; z-index: 10001;
+    width: min(300px, calc(100vw - 32px)); padding: 12px;
+    border: 1px solid rgba(212,175,55,.55); border-radius: 18px;
+    background: rgba(255,253,249,.97); box-shadow: 0 14px 42px rgba(74,55,59,.24);
+    backdrop-filter: blur(12px);
+  }
+  #birthdayMusicPanel.open { display: block; }
+  #birthdayMusicPanel .music-heading {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; margin-bottom:9px; color:#8c4a54;
+    font:600 13px 'Plus Jakarta Sans',sans-serif;
+  }
+  #birthdayMusicClose {
+    border:0; border-radius:50%; width:28px; height:28px; cursor:pointer;
+    color:#8c4a54; background:#fceef1; font-size:18px; line-height:1;
+  }
+  #birthdayMusicFrame { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:10px; }
+  @media (max-width:480px) {
+    #birthdayMusicLauncher { right:12px; bottom:12px; padding:11px 14px; }
+    #birthdayMusicPanel { right:10px; bottom:10px; }
+  }
+</style>
+
+<button id="birthdayMusicLauncher" type="button" aria-label="Play our song">
+  <span aria-hidden="true">♫</span> Play Our Song
+</button>
+<div id="birthdayMusicPanel" role="dialog" aria-label="Birthday song player" aria-hidden="true">
+  <div class="music-heading">
+    <span>♫ A song for you</span>
+    <button id="birthdayMusicClose" type="button" aria-label="Close music player">×</button>
+  </div>
+  <iframe id="birthdayMusicFrame"
+    title="Birthday song"
+    src=""
+    allow="autoplay; encrypted-media; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen></iframe>
+</div>
+<script>
+  (() => {
+    const launcher = document.getElementById('birthdayMusicLauncher');
+    const panel = document.getElementById('birthdayMusicPanel');
+    const frame = document.getElementById('birthdayMusicFrame');
+    const close = document.getElementById('birthdayMusicClose');
+    const videoId = 'sqkzN2Ye_pk';
+
+    launcher.addEventListener('click', () => {
+      panel.classList.add('open');
+      panel.setAttribute('aria-hidden', 'false');
+      launcher.style.display = 'none';
+      if (!frame.src || !frame.src.includes(videoId)) {
+        frame.src = 'https://www.youtube.com/embed/' + videoId +
+          '?autoplay=1&controls=1&rel=0&playsinline=1';
+      }
+    });
+
+    close.addEventListener('click', () => {
+      frame.src = '';
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden', 'true');
+      launcher.style.display = '';
+    });
+  })();
+</script>
+
 </body></html>
